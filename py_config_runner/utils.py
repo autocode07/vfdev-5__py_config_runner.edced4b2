@@ -77,9 +77,13 @@ class ConfigObject(MutableMapping):
         self._load_if_not()
         self.__internal_config_object_data_dict__[name] = value
 
-    def __delitem__(self, key) -> None:
+    def __delitem__(self, key) ->None:
+        """TODO: Implement this function"""
         self._load_if_not()
-        del self.__internal_config_object_data_dict__[key]
+        try:
+            delattr(self._config_module, key)
+        except AttributeError:
+            raise KeyError(key)
 
     def __iter__(self) -> Iterator:
         self._load_if_not()
