@@ -48,10 +48,6 @@ def _check_script(module):
     config = None
     logger = None
     signature = inspect.signature(run_fn)
-    try:
-        signature.bind(config, logger=logger, **kwargs)
-    except TypeError as exc:
-        exception_msg = str(exc)
 
     if exception_msg:
         raise RuntimeError(f"Run method signature should be run(config, **kwargs), but got {exception_msg}")
